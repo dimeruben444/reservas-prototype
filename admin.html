@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Acceso negocio — Gestión</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600;700&family=Lora:wght@600&family=Oswald:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600;700&family=Lora:wght@600&family=Oswald:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body data-tema="barber">
   <div class="app-shell">
     <header class="nav-header">
@@ -23,10 +27,7 @@
         <input type="file" accept="image/*" class="brand-logo-input" data-logo-input hidden>
         <a href="index.html" data-nav-link class="nav-title nav-title-link" data-brand-name>Tu Salón</a>
       </div>
-      <div class="admin-header-actions">
-        <button type="button" id="admin-edit-name-btn" class="text-link">Editar nombre</button>
-        <span class="admin-badge">Negocio</span>
-      </div>
+
     </header>
 
     <main class="main-flow admin-flow">
@@ -79,7 +80,8 @@
   </div>
 
   <!-- Modal integrado para agendar manualmente -->
-  <div id="admin-book-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-book-title" hidden>
+  <div id="admin-book-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-book-title"
+    hidden>
     <div class="modal-card">
       <p id="admin-book-title" class="manage-title">Agendar cita</p>
       <form id="admin-book-form" class="booking-form" novalidate>
@@ -104,13 +106,15 @@
   </div>
 
   <!-- Modal integrado para editar nombre del negocio -->
-  <div id="admin-name-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-name-title" hidden>
+  <div id="admin-name-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-name-title"
+    hidden>
     <div class="modal-card">
       <p id="admin-name-title" class="manage-title">Editar nombre del negocio</p>
       <form id="admin-name-form" class="booking-form" novalidate>
         <div class="field-group">
           <label for="admin-brand-input" class="field-label">Nombre del salón</label>
-          <input id="admin-brand-input" type="text" class="field-input" maxlength="40" placeholder="Ej. Barbería Norte" required>
+          <input id="admin-brand-input" type="text" class="field-input" maxlength="40" placeholder="Ej. Barbería Norte"
+            required>
           <span id="admin-error-brand" class="field-error" aria-live="polite"></span>
         </div>
 
@@ -124,4 +128,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>
