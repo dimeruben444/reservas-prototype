@@ -804,6 +804,13 @@ body {
 /* ==========================================================================
    Panel de Negocio (admin.html)
    ========================================================================== */
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
 .admin-badge {
   font-size: var(--text-sm);
   font-weight: 600;

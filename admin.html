@@ -23,7 +23,10 @@
         <input type="file" accept="image/*" class="brand-logo-input" data-logo-input hidden>
         <a href="index.html" data-nav-link class="nav-title nav-title-link" data-brand-name>Tu Salón</a>
       </div>
-      <span class="admin-badge">Negocio</span>
+      <div class="admin-header-actions">
+        <button type="button" id="admin-edit-name-btn" class="text-link">Editar nombre</button>
+        <span class="admin-badge">Negocio</span>
+      </div>
     </header>
 
     <main class="main-flow admin-flow">
@@ -95,6 +98,25 @@
         <div class="manage-actions">
           <button type="submit" class="btn-primary">Guardar cita</button>
           <button type="button" id="admin-book-cancel" class="btn-secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal integrado para editar nombre del negocio -->
+  <div id="admin-name-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-name-title" hidden>
+    <div class="modal-card">
+      <p id="admin-name-title" class="manage-title">Editar nombre del negocio</p>
+      <form id="admin-name-form" class="booking-form" novalidate>
+        <div class="field-group">
+          <label for="admin-brand-input" class="field-label">Nombre del salón</label>
+          <input id="admin-brand-input" type="text" class="field-input" maxlength="40" placeholder="Ej. Barbería Norte" required>
+          <span id="admin-error-brand" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="manage-actions">
+          <button type="submit" class="btn-primary">Guardar</button>
+          <button type="button" id="admin-name-cancel" class="btn-secondary">Cancelar</button>
         </div>
       </form>
     </div>

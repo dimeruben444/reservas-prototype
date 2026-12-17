@@ -4,14 +4,39 @@
   var VALID_THEMES = ['barber', 'estetica', 'clasico', 'natural'];
   var DEFAULT_THEME = 'barber';
   var DEFAULT_NAME = 'Tu Salón';
+  var DEMO_NAME_KEY = 'demoNombre';
   var AVAILABLE_HOURS = ['10:00', '11:00', '12:30', '16:30', '18:00', '19:30'];
   var WEEKDAYS_SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
   var params = new URLSearchParams(window.location.search);
 
+  function resolveInitialName() {
+    var urlName = params.get('n');
+    if (typeof urlName === 'string' && urlName.trim().length > 0) {
+      var cleanUrlName = urlName.trim();
+      try {
+        localStorage.setItem(DEMO_NAME_KEY, cleanUrlName);
+      } catch (err) {
+        // Ignorar si localStorage no está disponible
+      }
+      return cleanUrlName;
+    }
+
+    try {
+      var storedName = localStorage.getItem(DEMO_NAME_KEY);
+      if (typeof storedName === 'string' && storedName.trim().length > 0) {
+        return storedName.trim();
+      }
+    } catch (err) {
+      // Ignorar si localStorage no está disponible
+    }
+
+    return DEFAULT_NAME;
+  }
+
   var state = {
     tema: sanitizeTheme(params.get('tema')),
-    nombre: sanitizeName(params.get('n'))
+    nombre: resolveInitialName()
   };
 
   function sanitizeTheme(value) {
@@ -151,6 +176,11 @@
 
         if (save) {
           state.nombre = sanitizeName(input.value);
+          try {
+            localStorage.setItem(DEMO_NAME_KEY, state.nombre);
+          } catch (err) {
+            // Ignorar si localStorage no está disponible
+          }
           applyBrandName();
           syncUrl();
         }
@@ -1240,7 +1270,53 @@
       renderAgenda();
     }
 
+    initAdminNameEditor();
     renderAll();
+  }
+
+  function initAdminNameEditor() {
+    var openBtn = document.getElementById('admin-edit-name-btn');
+    var modal = document.getElementById('admin-name-modal');
+    var form = document.getElementById('admin-name-form');
+    var input = document.getElementById('admin-brand-input');
+    var errorEl = document.getElementById('admin-error-brand');
+    var cancelBtn = document.getElementById('admin-name-cancel');
+
+    if (!openBtn || !modal || !form || !input) return;
+
+    openBtn.addEventListener('click', function () {
+      input.value = state.nombre;
+      if (errorEl) errorEl.textContent = '';
+      modal.hidden = false;
+      input.focus();
+      input.select();
+    });
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', function () {
+        modal.hidden = true;
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var trimmed = input.value.trim();
+      if (trimmed.length === 0) {
+        if (errorEl) errorEl.textContent = 'Escribe un nombre para el negocio';
+        input.focus();
+        return;
+      }
+
+      state.nombre = trimmed;
+      try {
+        localStorage.setItem(DEMO_NAME_KEY, state.nombre);
+      } catch (err) {
+        // Ignorar si localStorage no está disponible
+      }
+      applyBrandName();
+      syncUrl();
+      modal.hidden = true;
+    });
   }
 
   // Inicialización global
