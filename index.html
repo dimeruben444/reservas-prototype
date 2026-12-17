@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva tu cita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600;700&family=Lora:wght@600&family=Oswald:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-tema="barber">
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <button type="button" class="brand-logo-slot" data-logo-trigger aria-label="Cambiar logotipo">
+          <svg class="brand-logo brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="26" height="26" rx="6" stroke="currentColor" stroke-width="2.5"></rect>
+            <path d="M10 16H22M16 10V22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <img class="brand-logo-img" alt="Logotipo del negocio" hidden>
+        </button>
+        <input type="file" accept="image/*" class="brand-logo-input" data-logo-input hidden>
+        <div class="brand-name-wrap">
+          <h1 id="brand-name" class="brand-name" data-brand-name title="Doble toque para editar">Tu Salón</h1>
+        </div>
+      </div>
+
+      <div class="theme-switcher" role="group" aria-label="Cambiar estilo">
+        <button type="button" class="theme-dot is-active" data-set-tema="barber" aria-label="Tema Barber" aria-pressed="true"></button>
+        <button type="button" class="theme-dot" data-set-tema="estetica" aria-label="Tema Estética" aria-pressed="false"></button>
+        <button type="button" class="theme-dot" data-set-tema="clasico" aria-label="Tema Clásico" aria-pressed="false"></button>
+        <button type="button" class="theme-dot" data-set-tema="natural" aria-label="Tema Natural" aria-pressed="false"></button>
+      </div>
+    </header>
+
+    <main class="main-flow">
+      <section class="section-group" aria-label="Galería">
+        <div class="photo-grid">
+          <div class="photo-card" data-photo-index="1">
+            <img
+              src="img/barber/imagen_barber_foto1.webp"
+              alt="Muestra 1 de Tu Salón"
+              onerror="this.parentElement.classList.add('is-fallback')"
+            >
+            <span class="photo-fallback">img/barber/imagen_barber_foto1.webp</span>
+          </div>
+
+          <div class="photo-card" data-photo-index="2">
+            <img
+              src="img/barber/imagen_barber_foto2.webp"
+              alt="Muestra 2 de Tu Salón"
+              onerror="this.parentElement.classList.add('is-fallback')"
+            >
+            <span class="photo-fallback">img/barber/imagen_barber_foto2.webp</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-row">
+            <span>Horario</span>
+            <strong>L–S · 10:00 – 20:00</strong>
+          </div>
+          <div class="info-row">
+            <span>Ubicación</span>
+            <strong>Centro · A 2 min</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta-block">
+        <a href="reservar.html" data-nav-link class="btn-primary">Reservar Cita</a>
+        <p class="helper-caption">Confirmación inmediata sin llamadas</p>
+        <a href="admin.html" data-nav-link class="text-link">Acceso negocio</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

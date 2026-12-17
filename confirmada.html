@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cita confirmada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600;700&family=Lora:wght@600&family=Oswald:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-tema="barber">
+  <div class="app-shell">
+    <header class="nav-header">
+      <div class="brand-lockup">
+        <button type="button" class="brand-logo-slot" data-logo-trigger aria-label="Cambiar logotipo">
+          <svg class="brand-logo brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="26" height="26" rx="6" stroke="currentColor" stroke-width="2.5"></rect>
+            <path d="M10 16H22M16 10V22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <img class="brand-logo-img" alt="Logotipo del negocio" hidden>
+        </button>
+        <input type="file" accept="image/*" class="brand-logo-input" data-logo-input hidden>
+        <a href="index.html" data-nav-link class="nav-title nav-title-link" data-brand-name>Tu Salón</a>
+      </div>
+    </header>
+
+    <main class="main-flow">
+      <section class="ticket-card" aria-label="Resumen de cita">
+        <div class="ticket-header">
+          <div class="ticket-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="ticket-title">Cita confirmada</h1>
+            <span class="section-label" data-brand-name>Tu Salón</span>
+          </div>
+        </div>
+
+        <div class="ticket-rows">
+          <div>
+            <span id="ticket-client" class="ticket-val">Cliente</span>
+            <span class="ticket-key">tienes una cita el:</span>
+
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-key">Día</span>
+            <span id="ticket-day" class="ticket-val">Hoy</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-key">Hora</span>
+            <span id="ticket-hour" class="ticket-val">10:00</span>
+          </div>
+
+        </div>
+
+        <p class="whatsapp-note">Recibirás un recordatorio automático por WhatsApp antes de tu cita.</p>
+      </section>
+
+      <section class="loyalty-card" aria-label="Tarjeta de fidelización">
+        <p id="loyalty-header" class="loyalty-header"> 7 visitas para un 50% de descuento</p>
+        <p class="loyalty-subtitle">Cuando acudas se completará la siguiente</p>
+        <div id="loyalty-grid" class="loyalty-grid" role="list" aria-label="Sellos de visitas"></div>
+
+      </section>
+
+      <div class="cta-block" id="confirm-actions">
+        <a id="gcal-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener" class="btn-primary">Añadir a Google Calendar</a>
+        <a href="reservar.html?modo=cambiar" data-nav-link class="text-link">¿Necesitas cambiar la hora o cancelar?</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

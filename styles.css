@@ -1,0 +1,1150 @@
+/* ==========================================================================
+   Sistema de Diseño — Demo Comercial de Reservas Locales
+   Reglas: 60-30-10, 3 tamaños tipográficos (28/16/13px), múltiplos de 8px
+   ========================================================================== */
+
+:root {
+  /* Tipografía: exactamente 3 tamaños fijos */
+  --text-lg: 28px;
+  --text-md: 16px;
+  --text-sm: 13px;
+
+  /* Espaciado: múltiplos estrictos de 8px */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+
+  /* Radios */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-pill: 9999px;
+
+  /* Valores por defecto (tema barber) */
+  --color-bg: #0F0F0F;
+  --color-surface: #1C1C1C;
+  --color-accent: #D4AF37;
+  --color-accent-text: #0F0F0F;
+  --color-text: #FFFFFF;
+  --color-text-secondary: #9E9E9E;
+
+  --font-display: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Tema: Barber (Oscura) */
+[data-tema="barber"] {
+  --color-bg: #0F0F0F;
+  --color-surface: #1C1C1C;
+  --color-accent: #D4AF37;
+  --color-accent-text: #0F0F0F;
+  --color-text: #FFFFFF;
+  --color-text-secondary: #9E9E9E;
+  --font-display: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Tema: Estética (Rosa y blanco) */
+[data-tema="estetica"] {
+  --color-bg: #FFFFFF;
+  --color-surface: #FDF2F5;
+  --color-accent: #D96B8A;
+  --color-accent-text: #FFFFFF;
+  --color-text: #2A2024;
+  --color-text-secondary: #7A686F;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Tema: Clásico (Blancos y cremas) */
+[data-tema="clasico"] {
+  --color-bg: #FAF8F5;
+  --color-surface: #EFE9DF;
+  --color-accent: #7A5C43;
+  --color-accent-text: #FAF8F5;
+  --color-text: #26211D;
+  --color-text-secondary: #736960;
+  --font-display: 'Lora', Georgia, Palatino, serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Tema: Natural (Verde clarito natural - Peluquería exclusiva de mujeres) */
+[data-tema="natural"] {
+  --color-bg: #F7FAF8;
+  --color-surface: #EBF3EE;
+  --color-accent: #5B8A72;
+  --color-accent-text: #FFFFFF;
+  --color-text: #1E2B24;
+  --color-text-secondary: #5F7167;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Reset mínimo */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden],
+.is-hidden {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-bg);
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Contenedor principal móvil */
+.app-shell {
+  width: 100%;
+  max-width: 432px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-3) var(--space-6);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Cabecera (index.html y páginas internas)
+   ========================================================================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 48px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-logo-slot {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-logo-slot.has-logo {
+  border: none;
+  overflow: hidden;
+}
+
+.brand-logo-slot.has-logo .brand-logo-svg {
+  display: none;
+}
+
+.brand-logo-slot.has-logo .brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-logo-svg[hidden],
+.brand-logo-img[hidden] {
+  display: none;
+}
+
+.brand-name-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  word-break: break-word;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.brand-name-input {
+  width: 100%;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-1);
+  outline: none;
+}
+
+/* Selector discreto de 3 temas (círculos 16px) */
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.theme-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  appearance: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.theme-dot[data-set-tema="barber"] {
+  background-color: #D4AF37;
+}
+
+.theme-dot[data-set-tema="estetica"] {
+  background-color: #D96B8A;
+}
+
+.theme-dot[data-set-tema="clasico"] {
+  background-color: #7A5C43;
+}
+
+.theme-dot[data-set-tema="natural"] {
+  background-color: #5B8A72;
+}
+
+.theme-dot.is-active {
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-text);
+  transform: scale(1.05);
+}
+
+/* Cabecera páginas secundarias */
+.nav-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-left: calc(var(--space-1) * -1);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--text-md);
+  flex-shrink: 0;
+}
+
+.back-link:active {
+  background-color: var(--color-surface);
+}
+
+.nav-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-title-link {
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Secciones principales (separación 48px)
+   ========================================================================== */
+.main-flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+  flex: 1;
+}
+
+.section-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.section-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   Galería 2 fotos (4:5, misma altura y alineación)
+   ========================================================================== */
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+.photo-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card.is-fallback img {
+  display: none;
+}
+
+.photo-fallback {
+  display: none;
+  padding: var(--space-2);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  word-break: break-all;
+  line-height: 1.35;
+}
+
+.photo-card.is-fallback .photo-fallback {
+  display: block;
+}
+
+/* ==========================================================================
+   Información breve (horario y dirección)
+   ========================================================================== */
+.info-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.info-row strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Botón protagonista y botones secundarios
+   ========================================================================== */
+.cta-block {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+  opacity: 0.92;
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.text-link:focus-visible,
+.back-link:focus-visible,
+.nav-title-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.text-link {
+  background: none;
+  border: none;
+  padding: var(--space-1) 0;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.manage-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.manage-card[hidden] {
+  display: none;
+}
+
+.manage-title {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.manage-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.helper-caption {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Reservar: Selector horizontal de días + Cuadrícula de horas
+   ========================================================================== */
+.days-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+}
+
+.day-btn {
+  min-height: 64px;
+  padding: var(--space-1);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.day-btn .day-name {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.day-btn .day-num {
+  font-size: var(--text-md);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.day-btn.is-selected {
+  border-color: var(--color-accent);
+}
+
+.day-btn.is-selected .day-name {
+  color: var(--color-accent);
+}
+
+.hours-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.hour-btn {
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.hour-btn.is-selected {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.hour-btn.is-current {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: var(--color-text-secondary);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  z-index: 50;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  width: 100%;
+  max-width: 384px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Formulario mínimo (visible al elegir día y hora) */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.booking-form[hidden] {
+  display: none;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: var(--color-accent);
+}
+
+.field-error {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  min-height: 16px;
+}
+
+/* ==========================================================================
+   Confirmada: Ticket visual limpio
+   ========================================================================== */
+.ticket-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ticket-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ticket-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ticket-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-text);
+}
+
+.ticket-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-bg);
+}
+
+.ticket-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ticket-key {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.ticket-val {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: right;
+}
+
+.whatsapp-note {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Tarjeta de fidelización (10 sellos)
+   ========================================================================== */
+.loyalty-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.loyalty-header {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-bg);
+}
+
+.loyalty-subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.loyalty-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-1);
+}
+
+.stamp-circle {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  border: 2px dashed var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.stamp-circle.is-completed {
+  background-color: var(--color-accent);
+  border-style: solid;
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.stamp-circle.is-reward span {
+  display: inline-block;
+  transform: rotate(-8deg);
+}
+
+.loyalty-footer {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Panel de Negocio (admin.html)
+   ========================================================================== */
+.admin-badge {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent-text);
+  background-color: var(--color-accent);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.admin-flow {
+  gap: var(--space-4);
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* 3 KPIs */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+}
+
+.kpi-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.kpi-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.25;
+}
+
+/* Gráfica de barras L-S */
+.chart-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+}
+
+.bar-chart {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-1);
+  align-items: end;
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.bar-track {
+  width: 100%;
+  height: 80px;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 100%;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-sm);
+  min-height: 0;
+  transition: height 0.2s ease;
+}
+
+.bar-count {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.bar-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+/* Calendario semanal y mensual */
+.admin-week-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-1);
+}
+
+.admin-day-btn {
+  min-height: 64px;
+  padding: var(--space-1) 0;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.admin-day-btn.is-selected {
+  border-color: var(--color-accent);
+}
+
+.admin-day-name {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.admin-day-num {
+  font-size: var(--text-md);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.admin-day-free {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.admin-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+}
+
+.month-weekday {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  font-weight: 600;
+}
+
+.month-day-btn {
+  min-height: 48px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.month-day-btn.is-selected {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.month-day-btn.is-empty {
+  background: transparent;
+  cursor: default;
+}
+
+/* Filtro y Agenda del día */
+.filter-pills {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.filter-pill {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-pill.is-active {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.slot-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.slot-hour {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.slot-status {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.slot-status.is-accent {
+  color: var(--color-accent);
+}
+
+.slot-client-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.slot-client-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.slot-client-name {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.slot-client-phone {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.noshow-badge {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent-text);
+  background-color: var(--color-accent);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
+.contact-shortcuts {
+  display: flex;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.icon-action {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.slot-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+}
+
+.slot-btn-primary {
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slot-btn-secondary {
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.field-helper {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}

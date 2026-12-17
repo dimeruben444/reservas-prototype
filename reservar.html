@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegir día y hora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600;700&family=Lora:wght@600&family=Oswald:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-tema="barber">
+  <div class="app-shell">
+    <header class="nav-header">
+      <div class="brand-lockup">
+        <button type="button" class="brand-logo-slot" data-logo-trigger aria-label="Cambiar logotipo">
+          <svg class="brand-logo brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="26" height="26" rx="6" stroke="currentColor" stroke-width="2.5"></rect>
+            <path d="M10 16H22M16 10V22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <img class="brand-logo-img" alt="Logotipo del negocio" hidden>
+        </button>
+        <input type="file" accept="image/*" class="brand-logo-input" data-logo-input hidden>
+        <a href="index.html" data-nav-link class="nav-title nav-title-link" data-brand-name>Tu Salón</a>
+      </div>
+    </header>
+
+    <main class="main-flow">
+      <div id="current-booking-banner" class="info-card" hidden>
+        <div class="info-row">
+          <span>Tu cita actual</span>
+          <strong id="current-booking-text"></strong>
+        </div>
+      </div>
+
+      <section id="day-section" class="section-group" aria-label="Selección de día">
+        <span id="booking-mode-title" class="section-label">Día</span>
+        <div id="days-row" class="days-row"></div>
+      </section>
+
+      <section id="hour-section" class="section-group" aria-label="Selección de hora">
+        <span class="section-label">Hora disponible</span>
+        <div id="hours-grid" class="hours-grid"></div>
+      </section>
+
+      <form id="booking-form" class="booking-form" novalidate hidden>
+        <div class="field-group">
+          <label for="client-name" class="field-label">Tu nombre</label>
+          <input id="client-name" type="text" class="field-input" placeholder="Ej. Carlos" autocomplete="name" required>
+          <span id="error-name" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="client-phone" class="field-label">Teléfono / WhatsApp</label>
+          <input id="client-phone" type="tel" class="field-input" placeholder="Ej. 600 123 456" autocomplete="tel" required>
+          <span id="error-phone" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="cta-block">
+          <button type="submit" class="btn-primary">Confirmar Cita</button>
+        </div>
+      </form>
+      <div id="reschedule-actions" class="cta-block" hidden>
+        <button type="button" id="confirm-reschedule-btn" class="btn-primary" disabled>Confirmar nuevo horario</button>
+        <button type="button" id="open-cancel-modal-btn" class="text-link">¿Ya no puedes venir? Cancelar cita</button>
+      </div>
+
+      <section id="reservar-cancelled-card" class="manage-card" aria-label="Cita cancelada" hidden>
+        <p class="manage-title">Cita cancelada</p>
+        <p class="loyalty-subtitle">Tu hueco ha quedado libre. Puedes volver al inicio cuando quieras.</p>
+        <a href="index.html" data-nav-link class="btn-primary">Volver al inicio</a>
+      </section>
+    </main>
+  </div>
+
+  <div id="cancel-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-text" hidden>
+    <div class="modal-card">
+      <p id="cancel-modal-text" class="manage-title"></p>
+      <div class="manage-actions">
+        <button type="button" id="keep-booking-btn" class="btn-primary">Mantener cita</button>
+        <button type="button" id="confirm-cancel-btn" class="btn-secondary">Sí, cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

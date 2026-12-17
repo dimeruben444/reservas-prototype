@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso negocio — Gestión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600;700&family=Lora:wght@600&family=Oswald:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-tema="barber">
+  <div class="app-shell">
+    <header class="nav-header">
+      <div class="brand-lockup">
+        <button type="button" class="brand-logo-slot" data-logo-trigger aria-label="Cambiar logotipo">
+          <svg class="brand-logo brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="26" height="26" rx="6" stroke="currentColor" stroke-width="2.5"></rect>
+            <path d="M10 16H22M16 10V22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <img class="brand-logo-img" alt="Logotipo del negocio" hidden>
+        </button>
+        <input type="file" accept="image/*" class="brand-logo-input" data-logo-input hidden>
+        <a href="index.html" data-nav-link class="nav-title nav-title-link" data-brand-name>Tu Salón</a>
+      </div>
+      <span class="admin-badge">Negocio</span>
+    </header>
+
+    <main class="main-flow admin-flow">
+      <!-- 1. Resumen KPIs + Gráfica L–S -->
+      <section class="section-group" aria-label="Resumen semanal">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span id="kpi-total" class="kpi-value">0</span>
+            <span class="kpi-label">Citas esta semana</span>
+          </div>
+          <div class="kpi-card">
+            <span id="kpi-cancelled" class="kpi-value">0</span>
+            <span class="kpi-label">Canceladas</span>
+          </div>
+          <div class="kpi-card">
+            <span id="kpi-noshow" class="kpi-value">0</span>
+            <span class="kpi-label">No presentados</span>
+          </div>
+        </div>
+
+        <div class="chart-card" aria-label="Volumen de citas de lunes a sábado">
+          <div id="admin-chart" class="bar-chart"></div>
+        </div>
+      </section>
+
+      <!-- 2. Calendario semanal / mensual -->
+      <section class="section-group" aria-label="Calendario">
+        <div class="section-header-row">
+          <span id="calendar-heading" class="section-label">Esta semana</span>
+          <button type="button" id="toggle-calendar-view" class="text-link">Ver mes</button>
+        </div>
+
+        <div id="admin-week-grid" class="admin-week-grid"></div>
+        <div id="admin-month-grid" class="admin-month-grid" hidden></div>
+      </section>
+
+      <!-- 3. Agenda del día + Filtro rápido -->
+      <section class="section-group" aria-label="Agenda del día">
+        <div class="section-header-row">
+          <span id="agenda-day-title" class="section-label">Agenda</span>
+          <div class="filter-pills" role="group" aria-label="Filtrar franjas">
+            <button type="button" class="filter-pill is-active" data-agenda-filter="all">Ver todo</button>
+            <button type="button" class="filter-pill" data-agenda-filter="occupied">Solo ocupadas</button>
+          </div>
+        </div>
+
+        <div id="admin-agenda-list" class="agenda-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal integrado para agendar manualmente -->
+  <div id="admin-book-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-book-title" hidden>
+    <div class="modal-card">
+      <p id="admin-book-title" class="manage-title">Agendar cita</p>
+      <form id="admin-book-form" class="booking-form" novalidate>
+        <div class="field-group">
+          <label for="admin-client-name" class="field-label">Nombre</label>
+          <input id="admin-client-name" type="text" class="field-input" placeholder="Ej. Marta" required>
+          <span id="admin-error-name" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="admin-client-phone" class="field-label">Teléfono (opcional)</label>
+          <input id="admin-client-phone" type="tel" class="field-input" placeholder="Ej. 600 123 456">
+          <span class="field-helper">Sin teléfono no recibirá recordatorio por WhatsApp</span>
+        </div>
+
+        <div class="manage-actions">
+          <button type="submit" class="btn-primary">Guardar cita</button>
+          <button type="button" id="admin-book-cancel" class="btn-secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
