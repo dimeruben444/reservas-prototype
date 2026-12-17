@@ -1275,22 +1275,24 @@
   }
 
   function initAdminNameEditor() {
-    var openBtn = document.getElementById('admin-edit-name-btn');
+    var openBtns = document.querySelectorAll('[data-edit-name-trigger], #admin-edit-name-btn');
     var modal = document.getElementById('admin-name-modal');
     var form = document.getElementById('admin-name-form');
     var input = document.getElementById('admin-brand-input');
     var errorEl = document.getElementById('admin-error-brand');
     var cancelBtn = document.getElementById('admin-name-cancel');
 
-    if (!openBtn || !modal || !form || !input) return;
+    if (!openBtns.length || !modal || !form || !input) return;
 
-    openBtn.addEventListener('click', function () {
-      input.value = state.nombre;
-      if (errorEl) errorEl.textContent = '';
-      modal.hidden = false;
-      input.focus();
-      input.select();
-    });
+    for (var i = 0; i < openBtns.length; i++) {
+      openBtns[i].addEventListener('click', function () {
+        input.value = state.nombre;
+        if (errorEl) errorEl.textContent = '';
+        modal.hidden = false;
+        input.focus();
+        input.select();
+      });
+    }
 
     if (cancelBtn) {
       cancelBtn.addEventListener('click', function () {
@@ -1325,6 +1327,7 @@
   initLogoUpload();
   initThemeSwitcher();
   initInlineNameEditor();
+  initAdminNameEditor();
   initBookingPage();
   initConfirmationPage();
   initAdminPage();

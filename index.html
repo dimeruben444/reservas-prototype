@@ -71,9 +71,30 @@
       <div class="cta-block">
         <a href="reservar.html" data-nav-link class="btn-primary">Reservar Cita</a>
         <p class="helper-caption">Confirmación inmediata sin llamadas</p>
-        <a href="admin.html" data-nav-link class="text-link">Acceso negocio</a>
+        <div class="footer-links">
+          <a href="admin.html" data-nav-link class="text-link">Acceso negocio</a>
+          <button type="button" class="text-link" data-edit-name-trigger>Editar nombre</button>
+        </div>
       </div>
     </main>
+  </div>
+
+  <div id="admin-name-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-name-title" hidden>
+    <div class="modal-card">
+      <p id="admin-name-title" class="manage-title">Editar nombre del negocio</p>
+      <form id="admin-name-form" class="booking-form" novalidate>
+        <div class="field-group">
+          <label for="admin-brand-input" class="field-label">Nombre del salón</label>
+          <input id="admin-brand-input" type="text" class="field-input" maxlength="40" placeholder="Ej. Barbería Norte" required>
+          <span id="admin-error-brand" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="manage-actions">
+          <button type="submit" class="btn-primary">Guardar</button>
+          <button type="button" id="admin-name-cancel" class="btn-secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="app.js"></script>
